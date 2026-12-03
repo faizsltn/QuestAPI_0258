@@ -129,3 +129,17 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
         Text(text = stringResource(R.string.loading))
     }
 }
+
+@Composable
+fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = stringResource(R.string.gagal))
+        Button(onClick = retryAction) {
+            Text(text = stringResource(R.string.retry))
+        }
+    }
+}
