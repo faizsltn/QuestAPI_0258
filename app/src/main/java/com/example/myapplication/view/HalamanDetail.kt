@@ -58,3 +58,17 @@ fun DetailSiswaScreen(
                 navigateUp = navigateBack
             )
         },
+        floatingActionButton = {
+            if (viewModel.statusUIDetail is StatusUIDetail.Success) {
+                val siswa = (viewModel.statusUIDetail as StatusUIDetail.Success).satusiswa
+                FloatingActionButton(
+                    onClick = { navigateToEditItem(siswa.id) },
+                    modifier = Modifier.padding(16.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Edit Data"
+                    )
+                }
+            }
+        },
