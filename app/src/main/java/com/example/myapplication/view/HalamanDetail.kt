@@ -72,3 +72,14 @@ fun DetailSiswaScreen(
                 }
             }
         },
+        modifier = modifier
+    ) { innerPadding ->
+        DetailBody(
+            statusUIDetail = viewModel.statusUIDetail,
+            onRetry = { viewModel.getSatuSiswa() },
+            onDelete = {
+                coroutineScope.launch {
+                    viewModel.hapusSatuSiswa()
+                    navigateBack()
+                }
+            },
