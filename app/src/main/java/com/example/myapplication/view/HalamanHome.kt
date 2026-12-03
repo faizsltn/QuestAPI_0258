@@ -143,3 +143,10 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
+
+@Composable
+fun ListSiswa(
+    itemSiswa: List<DataSiswa>,
+    onItemClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
