@@ -71,3 +71,14 @@ fun HomeScreen(
                 )
             }
         }
+    ) { innerPadding ->
+        HomeBody(
+            statusUiSiswa = viewModel.listSiswa,
+            onRetry = viewModel::loadSiswa,
+            onItemClick = navigateToItemUpdate,
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+        )
+    }
+}
