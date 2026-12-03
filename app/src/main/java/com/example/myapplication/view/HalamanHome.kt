@@ -150,3 +150,18 @@ fun ListSiswa(
     onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(dimensionResource(id = R.dimen.padding_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+    ) {
+        items(items = itemSiswa, key = { it.id }) { siswa ->
+            ItemSiswa(
+                siswa = siswa,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onItemClick(siswa.id) }
+            )
+        }
+    }
+}
