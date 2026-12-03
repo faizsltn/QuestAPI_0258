@@ -107,3 +107,25 @@ private fun DetailBody(
                 Text(text = "Memuat data...")
             }
         }
+        is StatusUIDetail.Error -> {
+            Column(
+                modifier = modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(text = "Gagal memuat detail data.")
+                Button(onClick = onRetry) {
+                    Text(text = "Coba Lagi")
+                }
+            }
+        }
+        is StatusUIDetail.Success -> {
+            DetailSiswaCard(
+                siswa = statusUIDetail.satusiswa,
+                deleteConfirmationRequired = deleteConfirmationRequired,
+                onToggleDeleteConfirmation = onToggleDeleteConfirmation,
+                onDelete = onDelete,
+                modifier = modifier.padding(16.dp)
+            )
+        }
+    }
+}
