@@ -165,3 +165,9 @@ fun ListSiswa(
         }
     }
 }
+
+@Composable
+fun ItemSiswa(
+    siswa: DataSiswa,
+    modifier: Modifier = Modifier
+) {
