@@ -138,3 +138,30 @@ private fun DetailSiswaCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "Nama: ${siswa.nama}",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "Alamat: ${siswa.alamat}",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    text = "Telpon: ${siswa.telpon}",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+        }
