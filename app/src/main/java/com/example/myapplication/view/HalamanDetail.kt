@@ -172,3 +172,28 @@ private fun DetailSiswaCard(
         ) {
             Text(text = "Hapus")
         }
+
+        if (deleteConfirmationRequired) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Button(
+                    onClick = { onToggleDeleteConfirmation(false) },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = "Batal")
+                }
+                Button(
+                    onClick = onDelete,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error
+                    ),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = "Ya, Hapus")
+                }
+            }
+        }
+    }
+}
