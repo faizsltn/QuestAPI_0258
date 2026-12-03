@@ -129,3 +129,12 @@ private fun DetailBody(
         }
     }
 }
+
+@Composable
+private fun DetailSiswaCard(
+    siswa: DataSiswa,
+    deleteConfirmationRequired: Boolean,
+    onToggleDeleteConfirmation: (Boolean) -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
