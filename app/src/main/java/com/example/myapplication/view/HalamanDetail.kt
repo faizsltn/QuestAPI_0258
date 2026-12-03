@@ -83,3 +83,12 @@ fun DetailSiswaScreen(
                     navigateBack()
                 }
             },
+            deleteConfirmationRequired = deleteConfirmationRequired,
+            onToggleDeleteConfirmation = { deleteConfirmationRequired = it },
+            modifier = Modifier
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .fillMaxSize()
+        )
+    }
+}
