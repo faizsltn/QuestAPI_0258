@@ -92,3 +92,18 @@ fun DetailSiswaScreen(
         )
     }
 }
+@Composable
+private fun DetailBody(
+    statusUIDetail: StatusUIDetail,
+    onRetry: () -> Unit,
+    onDelete: () -> Unit,
+    deleteConfirmationRequired: Boolean,
+    onToggleDeleteConfirmation: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when (statusUIDetail) {
+        is StatusUIDetail.Loading -> {
+            Column(modifier = modifier.padding(16.dp)) {
+                Text(text = "Memuat data...")
+            }
+        }
